@@ -1,0 +1,593 @@
+
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Danza mi Colombia</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Luckiest+Guy&family=Nunito:wght@400;700&display=swap" rel="stylesheet">
+    <style>
+        body {
+            font-family: 'Nunito', sans-serif;
+            background: linear-gradient(135deg, #f0e4d7, #ffccf9);
+        }
+        h1, h2, h3, .font-display {
+            font-family: 'Luckiest Guy', cursive;
+            letter-spacing: 1px;
+        }
+        .btn {
+            @apply px-8 py-4 text-2xl font-display text-white rounded-full shadow-lg transition-transform transform hover:scale-105;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.4);
+        }
+        .btn-primary { background-color: #ff6b6b; }
+        .btn-secondary { background-color: #48dbfb; }
+        .btn-tertiary { background-color: #1dd1a1; }
+
+        .card {
+            @apply bg-white/80 backdrop-blur-sm p-6 rounded-3xl shadow-2xl border-4 border-white;
+        }
+        .region-card {
+            @apply card relative overflow-hidden transition-transform transform hover:scale-105 cursor-pointer;
+        }
+        .region-card img {
+            @apply w-full h-48 object-cover rounded-xl;
+        }
+        .region-card h3 {
+            @apply mt-4 text-3xl text-center;
+        }
+        .hidden {
+            display: none;
+        }
+        .screen {
+            @apply min-h-screen w-full flex flex-col items-center justify-center p-4 transition-opacity duration-500;
+        }
+        
+        .dancer-icon-container {
+            @apply w-24 h-24 flex-shrink-0 bg-white rounded-full border-4 flex items-center justify-center cursor-pointer transition-transform hover:scale-110;
+        }
+        .dancer-icon-container svg {
+             animation: sway 3s ease-in-out infinite;
+        }
+        @keyframes sway {
+            0%, 100% { transform: rotate(-4deg) scale(0.95); }
+            50% { transform: rotate(4deg) scale(1); }
+        }
+
+        /* Animación de confeti para el final */
+        .confetti-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            overflow: hidden;
+            pointer-events: none;
+        }
+        .confetti {
+            position: absolute;
+            width: 10px;
+            height: 10px;
+            background-color: #f00;
+            opacity: 0.7;
+            animation: confetti-fall 5s linear infinite;
+        }
+        @keyframes confetti-fall {
+            0% { transform: translateY(-100px) rotate(0deg); }
+            100% { transform: translateY(100vh) rotate(720deg); }
+        }
+    </style>
+</head>
+<body class="text-gray-800">
+
+    <!-- Pantalla de Bienvenida -->
+    <div id="welcome-screen" class="screen">
+        <div class="card text-center max-w-2xl">
+            <h1 class="text-7xl md:text-9xl text-yellow-500" style="text-shadow: 3px 3px 0 #c0392b, 6px 6px 0 #e67e22;">Danza mi Colombia</h1>
+            <p class="text-2xl mt-4 text-gray-700">¡Una aventura para aprender y jugar con las danzas de nuestro país!</p>
+            <img src="https://placehold.co/500x300/f6e58d/b71540?text=Bailarines+Folclóricos" alt="Ilustración de bailarines folclóricos colombianos" class="my-8 rounded-2xl mx-auto shadow-lg">
+            <button onclick="showScreen('main-menu')" class="btn btn-primary animate-bounce">¡Empezar!</button>
+        </div>
+    </div>
+
+    <!-- Menú Principal -->
+    <div id="main-menu" class="screen hidden">
+        <div class="card text-center max-w-lg">
+            <h2 class="text-6xl text-center text-blue-500 mb-8">¿Qué quieres hacer?</h2>
+            <div class="flex flex-col gap-6">
+                <button onclick="showScreen('study-zone')" class="btn btn-secondary">Zona de Estudio</button>
+                <button onclick="showScreen('evaluation-form')" class="btn btn-tertiary">Zona de Evaluación</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Zona de Estudio -->
+    <div id="study-zone" class="screen hidden">
+        <div class="container mx-auto">
+            <button onclick="showScreen('main-menu')" class="btn btn-primary mb-8">Volver al Menú</button>
+            <h2 class="text-6xl text-center text-green-600 mb-12">Explora las Regiones</h2>
+            <div class="grid md:grid-cols-2 lg:grid-cols-3 gap-8">
+                <!-- Tarjetas de Regiones -->
+                <div class="region-card" onclick="showRegion('caribe')">
+                    <img src="https://placehold.co/400x300/7ed6df/222f3e?text=Región+Caribe" alt="Región Caribe">
+                    <h3 class="text-cyan-600">Región Caribe</h3>
+                </div>
+                <div class="region-card" onclick="showRegion('andina')">
+                    <img src="https://placehold.co/400x300/a29bfe/222f3e?text=Región+Andina" alt="Región Andina">
+                    <h3 class="text-purple-600">Región Andina</h3>
+                </div>
+                <div class="region-card" onclick="showRegion('pacifica')">
+                    <img src="https://placehold.co/400x300/55efc4/222f3e?text=Región+Pacífica" alt="Región Pacífica">
+                    <h3 class="text-emerald-600">Región Pacífica</h3>
+                </div>
+                <div class="region-card" onclick="showRegion('orinoquia')">
+                    <img src="https://placehold.co/400x300/fab1a0/222f3e?text=Orinoquía" alt="Región Orinoquía">
+                    <h3 class="text-orange-600">Orinoquía</h3>
+                </div>
+                <div class="region-card" onclick="showRegion('amazonia')">
+                    <img src="https://placehold.co/400x300/ffeaa7/222f3e?text=Amazonía" alt="Región Amazonía">
+                    <h3 class="text-amber-600">Amazonía</h3>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Detalle de Región (Contenedor) -->
+    <div id="region-detail" class="screen hidden">
+        <div class="container mx-auto">
+            <button onclick="showScreen('study-zone')" class="btn btn-primary mb-8">Volver a las Regiones</button>
+            <div id="region-content" class="card">
+                <!-- El contenido se inyectará aquí con JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Formulario de Evaluación -->
+    <div id="evaluation-form" class="screen hidden">
+        <div class="card text-center max-w-lg">
+            <h2 class="text-6xl text-center text-red-500 mb-8">¡A Evaluar!</h2>
+            <p class="mb-6 text-xl">Ingresa tus datos para comenzar la prueba.</p>
+            <form onsubmit="startQuiz(event)">
+                <div class="mb-4">
+                    <label for="student-name" class="block text-left font-bold text-lg mb-2">Nombre Completo:</label>
+                    <input type="text" id="student-name" class="w-full p-3 rounded-xl border-2 border-gray-300" required>
+                </div>
+                <div class="mb-6">
+                    <label for="student-grade" class="block text-left font-bold text-lg mb-2">Curso:</label>
+                    <input type="text" id="student-grade" class="w-full p-3 rounded-xl border-2 border-gray-300" value="Cuarto" required>
+                </div>
+                <button type="submit" class="btn btn-tertiary w-full animate-pulse">¡Acceder a la Prueba!</button>
+                 <button type="button" onclick="showScreen('main-menu')" class="btn btn-secondary w-full mt-4">Volver al Menú</button>
+            </form>
+        </div>
+    </div>
+    
+    <!-- Pantalla del Quiz -->
+    <div id="quiz-screen" class="screen hidden">
+        <div class="card w-full max-w-3xl">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-3xl text-blue-600">Pregunta <span id="question-number"></span>/10</h2>
+                <div class="text-2xl font-bold bg-yellow-300 px-4 py-2 rounded-full">Puntos: <span id="score">0</span></div>
+            </div>
+            <div class="bg-white p-6 rounded-2xl shadow-inner">
+                <p id="question-text" class="text-2xl mb-6 min-h-[100px]"></p>
+                <div id="options-container" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+                    <!-- Las opciones se inyectarán aquí -->
+                </div>
+            </div>
+        </div>
+    </div>
+    
+    <!-- Pantalla de Pregunta Bonus -->
+    <div id="bonus-screen" class="screen hidden">
+        <div class="card w-full max-w-2xl text-center">
+            <h2 class="text-5xl text-purple-600 mb-4">¡Pregunta Bonus!</h2>
+            <p class="text-xl mb-6">Esta pregunta vale 0.5 puntos extra en tu nota final.</p>
+            <div class="bg-white p-6 rounded-2xl shadow-inner">
+                <label for="bonus-answer" class="block text-2xl mb-4">¿Cuál es la danza folclórica de Colombia que más te gusta y por qué?</label>
+                <textarea id="bonus-answer" rows="5" class="w-full p-3 rounded-xl border-2 border-gray-300 text-lg"></textarea>
+            </div>
+            <button onclick="showResults()" class="btn btn-primary mt-6">Finalizar y Ver Resultados</button>
+        </div>
+    </div>
+
+
+    <!-- Pantalla de Resultados -->
+    <div id="results-screen" class="screen hidden relative">
+        <div class="confetti-container" id="confetti-container"></div>
+        <div class="card w-full max-w-4xl">
+            <h2 class="text-6xl text-center text-yellow-500 mb-4">¡Resultados Finales!</h2>
+            <div class="text-center bg-white p-6 rounded-2xl shadow-inner mb-6">
+                <p class="text-2xl">Estudiante: <span id="result-name" class="font-bold"></span></p>
+                <p class="text-2xl">Nota Final: <span id="final-score" class="font-bold text-5xl text-red-500"></span></p>
+                <p class="text-2xl">Nivel de Desempeño: <span id="performance-level" class="font-bold text-3xl"></span></p>
+            </div>
+            <div id="review-container">
+                <h3 class="text-4xl text-center text-blue-600 mb-4">Revisión de Preguntas</h3>
+                <!-- La revisión se inyectará aquí -->
+            </div>
+            <div class="text-center mt-8">
+                 <button onclick="restartApp()" class="btn btn-secondary">Jugar de Nuevo</button>
+            </div>
+            <div id="submission-status" class="text-center mt-4 font-bold"></div>
+        </div>
+    </div>
+    
+    <!-- Modal para Pasos de Danza -->
+    <div id="dance-step-modal" class="hidden fixed inset-0 bg-black bg-opacity-70 flex items-center justify-center z-50 p-4">
+        <div class="card max-w-md w-full relative text-center">
+            <button onclick="closeModal()" class="absolute top-2 right-4 text-5xl font-bold text-red-500 hover:text-red-700">&times;</button>
+            <h3 id="modal-title" class="text-4xl mb-4">Pasos de Danza</h3>
+            <div id="modal-steps-container" class="flex justify-center items-center h-64 bg-white rounded-2xl shadow-inner mb-4">
+                <!-- SVGs de los pasos se inyectarán aquí -->
+            </div>
+            <p id="modal-description" class="text-lg font-semibold min-h-[50px]"></p>
+        </div>
+    </div>
+
+
+    <script>
+        // --- CONFIGURACIÓN ---
+        // ---------------------------------------------------------------------------------
+        //    const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/ABC.../exec';
+        // ---------------------------------------------------------------------------------
+        const GOOGLE_SCRIPT_URL = 'https://script.google.com/macros/s/AKfycbyzhCoApo3wW2tyin__9Vn-Gnmev9D9GDqXfF5wEyfsO_do8yFHkyYBMweS9TLVkB3R/exec'; // ¡MUY IMPORTANTE!
+
+        // --- DATOS DE LA APLICACIÓN ---
+        const regionData = {
+            caribe: {
+                title: 'Región Caribe', color: 'cyan',
+                teoria: { vestuario: 'La mujer usa faldas amplias y coloridas (polleras). El hombre, pantalón blanco de lino, camisa blanca y sombrero \'vueltiao\'.', comida: 'Sancocho de pescado, arepa de huevo, mojarra frita con patacón.', bailes: 'La Cumbia es un baile de cortejo donde la mujer lleva velas encendidas.' },
+                practica: {
+                    danzarin: { title: 'Pasos de Danzarín', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-10 20l10-10 10 10M35 70V50h30v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 50h20"></path><path d="M35 85 Q 50 80, 65 85" stroke="#7ed6df" stroke-width="3" fill="none" stroke-dasharray="5,5"></path></g></svg>', description: 'Desliza sus pies suavemente, como si acariciara el piso.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-10 20l10-10 10 10M40 70V50h20v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M30 50h10 M60 50 L 75 40"></path><path d="M78 28 L 72 35" stroke="#f9ca24" stroke-width="3"></path><path d="M75 25 L 70 32" stroke="#f9ca24" stroke-width="3"></path></g></svg>', description: 'Con galantería, ofrece la luz de las velas a su pareja.' } ] },
+                    danzarina: { title: 'Pasos de Danzarina', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#ff6b6b"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h-10 C 20 60 20 70 30 80"></path><path d="M60 50h10 C 80 60 80 70 70 80"></path></g></svg>', description: 'Mueve su pollera de lado a lado con mucha elegancia.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#ff6b6b"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h20"></path><path d="M25 85 Q 50 90, 75 85" stroke="#7ed6df" stroke-width="3" fill="none" stroke-dasharray="5,5"></path></g></svg>', description: 'Desliza sus pies al mismo ritmo suave de su pareja.' } ] }
+                }
+            },
+            andina: {
+                title: 'Región Andina', color: 'purple',
+                teoria: { vestuario: 'La mujer viste falda larga y blusa bordada. El hombre usa pantalón oscuro, ruana y sombrero.', comida: 'Destacan la bandeja paisa, el ajiaco y la lechona.', bailes: 'El Bambuco es el baile nacional. Representa el coqueteo campesino.' },
+                practica: {
+                    danzarin: { title: 'Pasos de Danzarín', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-10 20l10-10 10 10M40 70V50h20v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M30 50h10 M60 50 L 75 40"></path><rect x="75" y="30" width="10" height="10" fill="#d63031"></rect></g></svg>', description: 'Agita un pañuelo rojo para invitar a su pareja a bailar.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-15 10 L 50 60 L 65 70 M35 70 V 50 h30 v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 50h20"></path></g><path d="M40 80 L 45 75 L 50 80" fill="none" stroke="#a29bfe" stroke-width="3"></path><path d="M50 80 L 55 75 L 60 80" fill="none" stroke="#a29bfe" stroke-width="3"></path></svg>', description: 'Da un paso adelante y atrás, acercándose y alejándose.' } ] },
+                    danzarina: { title: 'Pasos de Danzarina', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#a29bfe"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h-10 C 20 60 20 70 30 80"></path><path d="M60 50h10 C 80 60 80 70 70 80"></path></g><path d="M55 25 A 10 10 0 0 1 65 25" fill="none" stroke="#e84393" stroke-width="3"></path></svg>', description: 'Con una sonrisa, acepta la invitación sosteniendo su falda.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#a29bfe"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h20"></path><path d="M25 85 Q 50 90, 75 85" stroke="#a29bfe" stroke-width="3" fill="none" stroke-dasharray="5,5"></path></g></svg>', description: 'Con pasos cortos y elegantes, sigue el juego de su pareja.' } ] }
+                }
+            },
+            pacifica: {
+                title: 'Región Pacífica', color: 'emerald',
+                teoria: { vestuario: 'Ropa ligera y de colores vivos. Se baila descalzo para sentir la tierra.', comida: 'Basada en pescados y mariscos. Sancocho de pescado y cazuela de mariscos.', bailes: 'El Currulao tiene una fuerte influencia africana. Se usa la marimba de chonta.' },
+                practica: {
+                    danzarin: { title: 'Pasos de Danzarín', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-10 20l10-10 10 10M35 70V50h30v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 50h20"></path></g><path d="M35 60 C 25 65, 25 75, 35 80" fill="none" stroke="#00b894" stroke-width="3"></path><path d="M65 60 C 75 65, 75 75, 65 80" fill="none" stroke="#00b894" stroke-width="3"></path></svg>', description: 'Mueve sus hombros y caderas con mucha energía.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-10 20l10-10 10 10M40 70V50h20v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M30 50h10 M60 50 L 75 40"></path><rect x="75" y="30" width="10" height="10" fill="white" stroke="#222" stroke-width="2"></rect></g></svg>', description: 'Agita un pañuelo blanco mientras zapatea suavemente.' } ] },
+                    danzarina: { title: 'Pasos de Danzarina', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#55efc4"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h20"></path></g><path d="M30 65 C 20 70, 20 80, 30 85" fill="none" stroke="#00b894" stroke-width="3"></path><path d="M70 65 C 80 70, 80 80, 70 85" fill="none" stroke="#00b894" stroke-width="3"></path></svg>', description: 'Mueve sus caderas con un ritmo suave y constante.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#55efc4"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M30 50h10 M60 50 L 75 40"></path><rect x="75" y="30" width="10" height="10" fill="white" stroke="#222" stroke-width="2"></rect></g></svg>', description: 'Con su pañuelo, responde a los movimientos de su pareja.' } ] }
+                }
+            },
+            orinoquia: {
+                title: 'Orinoquía', color: 'orange',
+                teoria: { vestuario: 'El hombre usa el \'liqui liqui\'. La mujer, un vestido floreado llamado \'enterizo\'.', comida: 'La \'mamona\' o ternera a la llanera es el plato principal.', bailes: 'El Joropo es el rey. Es un baile rápido y de zapateo.' },
+                practica: {
+                    danzarin: { title: 'Pasos de Danzarín', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-10 20l10-20v20M60 70V50 h10 l-10 20"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 50h20"></path></g><g stroke="#e17055" stroke-width="3" fill="none"><path d="M25 85 L 35 95 M35 85 L 25 95"></path><path d="M65 85 L 75 95 M75 85 L 65 95"></path></g></svg>', description: '¡Zapateo fuerte! Golpea el piso con fuerza marcando el ritmo.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-10 20l10-10 10 10M40 70V50h20v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 50h-15m35 0h15"></path></g><path d="M80 50 A 30 30 0 0 1 50 20" fill="none" stroke="#e17055" stroke-width="3" stroke-linecap="round"></path><path d="M85 45 L 80 50 L 75 45" stroke="#e17055" fill="none" stroke-width="3" stroke-linecap="round"></path></svg>', description: 'Realiza giros rápidos sin soltar la mano de su pareja.' } ] },
+                    danzarina: { title: 'Pasos de Danzarina', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#fab1a0"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h20"></path><path d="M25 85 Q 50 90, 75 85" stroke="#e17055" stroke-width="3" fill="none" stroke-dasharray="5,5"></path></g></svg>', description: 'Hace un \'escobillao\', deslizando los pies suavemente.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#fab1a0"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M60 50h15m-45 0h-15"></path></g><path d="M20 50 A 30 30 0 0 0 50 20" fill="none" stroke="#e17055" stroke-width="3" stroke-linecap="round"></path><path d="M15 45 L 20 50 L 25 45" stroke="#e17055" fill="none" stroke-width="3" stroke-linecap="round"></path></svg>', description: 'Gira con él, siguiendo el ritmo rápido del Joropo.' } ] }
+                }
+            },
+            amazonia: {
+                title: 'Amazonía', color: 'amber',
+                teoria: { vestuario: 'Trajes con fibras, cortezas de árboles, plumas y semillas. Usan pintura corporal.', comida: 'Pescado \'moqueado\' (ahumado), casabe (pan de yuca) y frutas exóticas.', bailes: 'Danzas rituales que imitan a los animales para agradecer a la naturaleza.' },
+                practica: {
+                    danzarin: { title: 'Pasos de Danzarín', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25m-15 10 L 50 60 L 65 70 M35 70 V 50 h30 v20"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 50h20"></path></g><path d="M40 80 L 45 75 L 50 80" fill="none" stroke="#fdcb6e" stroke-width="3"></path><path d="M50 80 L 55 75 L 60 80" fill="none" stroke="#fdcb6e" stroke-width="3"></path></svg>', description: 'Da pequeños saltos con las rodillas flexionadas, siguiendo el ritmo.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 45v20 M40 80 l 10-15 10 15 M30 80 H 70"></path><circle cx="50" cy="35" r="10"></circle><path d="M35 60 C 40 55, 60 55, 65 60"></path><path d="M40 60 L 30 50 M60 60 L 70 50" ></path></g></svg>', description: 'Se agacha y pone sus manos como garras para imitar a un jaguar.' } ] },
+                    danzarina: { title: 'Pasos de Danzarina', steps: [ { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#ffeaa7"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h20"></path></g><path d="M40 85 L 45 80 L 50 85" fill="none" stroke="#fdcb6e" stroke-width="3"></path><path d="M50 85 L 55 80 L 60 85" fill="none" stroke="#fdcb6e" stroke-width="3"></path></svg>', description: 'Salta en círculo junto al grupo, conectando con la naturaleza.' }, { svg: '<svg viewBox="0 0 100 100" class="w-48 h-48"><g stroke="#222" stroke-width="4" stroke-linecap="round"><path d="M50 35v25 M35 75 L 50 60 l 15 15 M30 80 h 40 L 50 60 Z" fill="#ffeaa7"></path><circle cx="50" cy="25" r="10"></circle><path d="M40 20 Q 50 10, 60 20"></path><path d="M40 50h-15m35 0h15"></path></g><path d="M20 50 A 30 30 0 0 0 50 20" fill="none" stroke="#fdcb6e" stroke-width="3" stroke-linecap="round"></path><path d="M15 45 L 20 50 L 25 45" stroke="#fdcb6e" fill="none" stroke-width="3" stroke-linecap="round"></path></svg>', description: 'Extiende sus brazos como las alas de un ave, imitando su vuelo.' } ] }
+                }
+            }
+        };
+
+        const quizQuestions = [
+            { question: "¿Cuál de estos bailes es representativo de la Región Caribe?", options: ["Bambuco", "Cumbia", "Joropo", "Currulao"], answer: "Cumbia" },
+            { question: "El 'liqui liqui' es el traje típico del hombre en la región...", options: ["Andina", "Orinoquía", "Pacífica", "Amazonía"], answer: "Orinoquía" },
+            { question: "¿Cuál es considerado el baile nacional de Colombia, típico de la Región Andina?", options: ["Currulao", "Joropo", "Bambuco", "Cumbia"], answer: "Bambuco" },
+            { question: "¿Qué instrumento musical es fundamental en el Currulao de la Región Pacífica?", options: ["Guitarra", "Arpa", "Acordeón", "Marimba de Chonta"], answer: "Marimba de Chonta" },
+            { question: "La 'bandeja paisa' es un plato muy conocido de la región...", options: ["Caribe", "Andina", "Amazonía", "Pacífica"], answer: "Andina" },
+            { question: "¿Qué baile de la Orinoquía es famoso por su fuerte zapateo?", options: ["Torbellino", "Mapalé", "Joropo", "Guabina"], answer: "Joropo" },
+            { question: "En la Región Amazonía, las danzas suelen imitar a...", options: ["Las olas del río", "El viento", "Los animales de la selva", "Las plantas"], answer: "Los animales de la selva" },
+            { question: "El sombrero 'vueltiao' es parte del vestuario típico de la región...", options: ["Andina", "Pacífica", "Caribe", "Amazonía"], answer: "Caribe" },
+            { question: "La 'mamona' o ternera a la llanera es un plato típico de la región...", options: ["Pacífica", "Andina", "Orinoquía", "Amazonía"], answer: "Orinoquía" },
+            { question: "La ruana es una prenda característica del vestuario de la Región...", options: ["Caribe", "Amazonía", "Orinoquía", "Andina"], answer: "Andina" },
+        ];
+
+
+        // --- ESTADO DEL JUEGO ---
+        let currentScreen = 'welcome-screen';
+        let studentInfo = { name: '', grade: '' };
+        let currentQuestionIndex = 0;
+        let score = 0;
+        let userAnswers = [];
+        let stepInterval;
+
+
+        // --- LÓGICA DE NAVEGACIÓN Y MODAL ---
+        function showScreen(screenId) {
+            document.getElementById(currentScreen).classList.add('hidden');
+            document.getElementById(screenId).classList.remove('hidden');
+            currentScreen = screenId;
+            window.scrollTo(0, 0);
+        }
+
+        function showRegion(regionId) {
+            const region = regionData[regionId];
+            if (!region) return;
+
+            const contentEl = document.getElementById('region-content');
+            
+            let danzarinHtml = '';
+            region.practica.danzarin.steps.forEach((step, index) => {
+                danzarinHtml += `
+                    <div class="flex items-center gap-4 p-2 bg-${region.color}-50 rounded-xl">
+                        <div class="dancer-icon-container border-${region.color}-200" onclick="openModal('${regionId}', 'danzarin', ${index})">
+                           ${step.svg.replace('class="w-48 h-48"', 'class="w-20 h-20"')}
+                        </div>
+                        <p class="text-sm"><strong>Paso ${index + 1}:</strong> ${step.description}</p>
+                    </div>
+                `;
+            });
+            
+            let danzarinaHtml = '';
+            region.practica.danzarina.steps.forEach((step, index) => {
+                danzarinaHtml += `
+                    <div class="flex items-center gap-4 p-2 bg-${region.color}-50 rounded-xl">
+                        <div class="dancer-icon-container border-${region.color}-200" onclick="openModal('${regionId}', 'danzarina', ${index})">
+                           ${step.svg.replace('class="w-48 h-48"', 'class="w-20 h-20"')}
+                        </div>
+                        <p class="text-sm"><strong>Paso ${index + 1}:</strong> ${step.description}</p>
+                    </div>
+                `;
+            });
+
+
+            contentEl.innerHTML = `
+                <h3 class="text-5xl mb-4 text-${region.color}-600">${region.title}</h3>
+                <div class="grid md:grid-cols-2 gap-8">
+                    <div>
+                        <h4 class="font-display text-3xl mb-2 text-${region.color}-700">Teoría</h4>
+                        <p><strong>Vestuario:</strong> ${region.teoria.vestuario}</p>
+                        <p><strong>Comida:</strong> ${region.teoria.comida}</p>
+                        <p><strong>Bailes:</strong> ${region.teoria.bailes}</p>
+                    </div>
+                    <div>
+                        <h4 class="font-display text-3xl mb-2 text-center text-${region.color}-700">Práctica de Baile</h4>
+                        <p class="mb-4 text-center">¡Haz clic en un personaje para ver sus pasos animados!</p>
+                        <div class="grid grid-cols-2 gap-4">
+                            <div>
+                                <h5 class="font-display text-2xl text-center mb-2">Danzarín</h5>
+                                <div class="flex flex-col gap-3">${danzarinHtml}</div>
+                            </div>
+                            <div>
+                                <h5 class="font-display text-2xl text-center mb-2">Danzarina</h5>
+                                <div class="flex flex-col gap-3">${danzarinaHtml}</div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            `;
+            showScreen('region-detail');
+        }
+        
+        function openModal(regionId, character, initialStepIndex = 0) {
+            const region = regionData[regionId];
+            if (!region || !region.practica[character]) return;
+
+            const modal = document.getElementById('dance-step-modal');
+            const titleEl = document.getElementById('modal-title');
+            const stepsContainer = document.getElementById('modal-steps-container');
+            const descriptionEl = document.getElementById('modal-description');
+            
+            const characterData = region.practica[character];
+            titleEl.textContent = characterData.title;
+            titleEl.className = `text-4xl mb-4 text-${region.color}-600`;
+
+            const steps = characterData.steps;
+            let currentStepIndex = initialStepIndex;
+            
+            function showStep() {
+                stepsContainer.innerHTML = steps[currentStepIndex].svg;
+                descriptionEl.textContent = steps[currentStepIndex].description;
+                currentStepIndex = (currentStepIndex + 1) % steps.length;
+            }
+            
+            if (stepInterval) clearInterval(stepInterval);
+            showStep();
+            stepInterval = setInterval(showStep, 1500); // Cambia el paso cada 1.5 segundos
+
+            modal.classList.remove('hidden');
+        }
+
+        function closeModal() {
+            if (stepInterval) clearInterval(stepInterval);
+            document.getElementById('dance-step-modal').classList.add('hidden');
+        }
+
+
+        function restartApp() {
+            currentQuestionIndex = 0;
+            score = 0;
+            userAnswers = [];
+            studentInfo = { name: '', grade: '' };
+            document.getElementById('student-name').value = '';
+            document.getElementById('student-grade').value = 'Cuarto';
+            document.getElementById('bonus-answer').value = '';
+            document.getElementById('submission-status').textContent = '';
+            showScreen('welcome-screen');
+        }
+
+        // --- LÓGICA DEL QUIZ ---
+        function startQuiz(event) {
+            event.preventDefault();
+            studentInfo.name = document.getElementById('student-name').value;
+            studentInfo.grade = document.getElementById('student-grade').value;
+            if (studentInfo.name) {
+                currentQuestionIndex = 0;
+                score = 0;
+                userAnswers = [];
+                document.getElementById('score').textContent = score;
+                displayQuestion();
+                showScreen('quiz-screen');
+            }
+        }
+
+        function displayQuestion() {
+            if (currentQuestionIndex < quizQuestions.length) {
+                const question = quizQuestions[currentQuestionIndex];
+                document.getElementById('question-number').textContent = currentQuestionIndex + 1;
+                document.getElementById('question-text').textContent = question.question;
+                
+                const optionsContainer = document.getElementById('options-container');
+                optionsContainer.innerHTML = '';
+                
+                question.options.forEach(option => {
+                    const button = document.createElement('button');
+                    button.textContent = option;
+                    button.className = 'w-full p-4 rounded-xl text-lg text-left bg-blue-100 hover:bg-blue-300 transition';
+                    button.onclick = () => selectAnswer(option);
+                    optionsContainer.appendChild(button);
+                });
+            } else {
+                showScreen('bonus-screen');
+            }
+        }
+
+        function selectAnswer(selectedOption) {
+            const question = quizQuestions[currentQuestionIndex];
+            const isCorrect = selectedOption === question.answer;
+
+            userAnswers.push({ 
+                question: question.question,
+                selected: selectedOption,
+                correct: question.answer,
+                isCorrect: isCorrect
+            });
+
+            if (isCorrect) {
+                score++;
+                document.getElementById('score').textContent = score;
+            }
+
+            // Efecto visual de respuesta
+            const options = document.getElementById('options-container').children;
+            for(let opt of options) {
+                opt.disabled = true;
+                if(opt.textContent === question.answer) {
+                    opt.classList.add('bg-green-400', 'text-white');
+                } else if (opt.textContent === selectedOption) {
+                    opt.classList.add('bg-red-400', 'text-white');
+                }
+            }
+            
+            setTimeout(() => {
+                currentQuestionIndex++;
+                displayQuestion();
+            }, 1500); // Espera 1.5 segundos antes de pasar a la siguiente
+        }
+        
+        function showResults() {
+            let finalScore = (score / quizQuestions.length) * 4.5;
+            const bonusAnswer = document.getElementById('bonus-answer').value;
+            if (bonusAnswer.trim().length > 10) { // Otorga bonus si la respuesta es decente
+                finalScore += 0.5;
+            }
+            finalScore = Math.min(5.0, finalScore).toFixed(1); // Limita la nota a 5.0
+
+            let performanceLevel = '';
+            let levelColor = '';
+            if (finalScore <= 3.4) {
+                performanceLevel = 'Bajo';
+                levelColor = 'text-red-500';
+            } else if (finalScore <= 3.9) {
+                performanceLevel = 'Básico';
+                levelColor = 'text-orange-500';
+            } else if (finalScore <= 4.6) {
+                performanceLevel = 'Alto';
+                levelColor = 'text-blue-500';
+            } else {
+                performanceLevel = 'Superior';
+                levelColor = 'text-green-500';
+                createConfetti(); // Lanza confeti si el nivel es superior
+            }
+
+            document.getElementById('result-name').textContent = studentInfo.name;
+            document.getElementById('final-score').textContent = finalScore;
+            document.getElementById('performance-level').textContent = performanceLevel;
+            document.getElementById('performance-level').className = `font-bold text-3xl ${levelColor}`;
+            
+            const reviewContainer = document.getElementById('review-container');
+            reviewContainer.innerHTML = '<h3 class="text-4xl text-center text-blue-600 mb-4">Revisión de Preguntas</h3>';
+            userAnswers.forEach((ans, index) => {
+                const resultDiv = document.createElement('div');
+                resultDiv.className = `p-4 mb-2 rounded-lg ${ans.isCorrect ? 'bg-green-100' : 'bg-red-100'}`;
+                resultDiv.innerHTML = `
+                    <p class="font-bold">${index + 1}. ${ans.question}</p>
+                    <p>Tu respuesta: <span class="${ans.isCorrect ? 'text-green-700' : 'text-red-700'}">${ans.selected}</span></p>
+                    ${!ans.isCorrect ? `<p>Respuesta correcta: <span class="text-green-700">${ans.correct}</span></p>` : ''}
+                `;
+                reviewContainer.appendChild(resultDiv);
+            });
+            
+            showScreen('results-screen');
+            submitToGoogleSheet(finalScore, performanceLevel);
+        }
+
+        function createConfetti() {
+            const container = document.getElementById('confetti-container');
+            container.innerHTML = '';
+            const colors = ['#ff6b6b', '#48dbfb', '#1dd1a1', '#feca57', '#ff9ff3'];
+            for (let i = 0; i < 100; i++) {
+                const confetti = document.createElement('div');
+                confetti.className = 'confetti';
+                confetti.style.left = Math.random() * 100 + 'vw';
+                confetti.style.animationDelay = Math.random() * 5 + 's';
+                confetti.style.backgroundColor = colors[Math.floor(Math.random() * colors.length)];
+                container.appendChild(confetti);
+            }
+        }
+
+        // --- INTEGRACIÓN CON GOOGLE SHEETS ---
+        function submitToGoogleSheet(finalScore, performanceLevel) {
+            const statusDiv = document.getElementById('submission-status');
+            statusDiv.textContent = 'Enviando resultados...';
+            statusDiv.className = 'text-center mt-4 font-bold text-blue-600';
+
+            const incorrectQuestions = userAnswers.filter(a => !a.isCorrect).map(a => a.question);
+            const bonusAnswer = document.getElementById('bonus-answer').value;
+
+            const data = {
+                nombre: studentInfo.name,
+                curso: studentInfo.grade,
+                notaFinal: finalScore,
+                nivel: performanceLevel,
+                preguntasIncorrectas: incorrectQuestions.join('; '),
+                respuestaBonus: bonusAnswer,
+            };
+            
+            if(GOOGLE_SCRIPT_URL === 'REEMPLAZA_ESTA_URL_CON_LA_DE_TU_SCRIPT') {
+                statusDiv.textContent = 'Error: La URL del script no está configurada.';
+                statusDiv.classList.replace('text-blue-600', 'text-red-600');
+                console.error("Configura la variable GOOGLE_SCRIPT_URL en el script.");
+                return;
+            }
+
+            fetch(GOOGLE_SCRIPT_URL, {
+                method: 'POST',
+                mode: 'no-cors',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify(data)
+            })
+            .then(res => {
+                 statusDiv.textContent = '¡Resultados guardados con éxito!';
+                 statusDiv.classList.replace('text-blue-600', 'text-green-600');
+            })
+            .catch(error => {
+                statusDiv.textContent = 'Error al guardar los resultados.';
+                statusDiv.classList.replace('text-blue-600', 'text-red-600');
+                console.error('Error:', error);
+            });
+        }
+    </script>
+</body>
+</html>
+
+
